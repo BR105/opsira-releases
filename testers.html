@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prueba Opsira</title>
-<meta name="description" content="Únete a la prueba de Opsira, un editor de fotos y video para Android.">
-<meta property="og:title" content="Prueba Opsira antes que nadie">
-<meta property="og:description" content="Un editor de fotos y video para Android. Únete a la prueba en tres pasos.">
-<meta property="og:image" content="https://br105.github.io/opsira-releases/testers/publicacion.png">
+<title>Opsira ya está en Google Play</title>
+<meta name="description" content="Opsira, editor de fotos y video para Android, ya se descarga gratis en Google Play.">
+<meta property="og:title" content="Opsira ya está en Google Play">
+<meta property="og:description" content="Editor de fotos y video para Android. Gratis, sin suscripciones y sin marca de agua.">
+<meta property="og:image" content="https://br105.github.io/opsira-releases/assets/og-card.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='30 28 48 52'%3E%3Cpath d='M54 28 L78 54 L54 80 L30 54 Z' fill='%23ff2a2a'/%3E%3C/svg%3E">
 <style>
   :root {
@@ -150,10 +150,10 @@
 
   <div class="heroe">
     <div>
-      <h1>Prueba Opsira <span>antes que nadie</span></h1>
-      <p class="intro">Es un editor de fotos y video para Android que estoy desarrollando. Para publicarlo en la
-        Play Store, Google necesita confirmar que personas reales ya lo usaron: los testers. Unirte toma un par de
-        minutos.</p>
+      <h1>Opsira ya está <span>en Google Play</span></h1>
+      <p class="intro">La prueba terminó y salió bien, gracias a quienes ayudaron. Ya no necesitas unirte a ningún grupo:
+        descárgala directo y empieza a editar.</p>
+      <a class="boton" href="https://play.google.com/store/apps/details?id=com.geckoapps.opsira">Descargar en Google Play</a>
     </div>
   </div>
 
@@ -166,50 +166,9 @@
     <div class="puntos" id="puntos"></div>
   </div>
 
-  <h2 class="seccion">Cómo unirte</h2>
-  <div class="aviso" id="aviso">
-    Estás viendo esto dentro de Facebook o Instagram. Ahí no está abierta tu cuenta de Google, así que los pasos
-    pueden pedirte iniciar sesión. Es más fácil si tocas <b>⋮</b> (arriba a la derecha) y eliges
-    <b>Abrir en el navegador</b><span id="enChrome">, o <a href="#">ábrela en Chrome</a></span>.
-  </div>
-  <ol>
-    <li id="p1">
-      <span class="num">1</span>
-      <h3>Únete al grupo</h3>
-      <p class="paso">Es un grupo de Google: toca "Unirse al grupo". No recibirás correos.</p>
-      <a class="boton" href="https://groups.google.com/g/opsira-testers">Unirme al grupo</a>
-      <p class="regresa">Cuando te hayas unido, toca <b>Atrás</b> para volver aquí y seguir con el paso 2.</p>
-    </li>
-    <li id="p2">
-      <span class="num">2</span>
-      <h3>Acepta ser tester</h3>
-      <p class="paso">Con la misma cuenta de Google, toca "Convertirse en verificador".</p>
-      <a class="boton" href="https://play.google.com/apps/testing/com.geckoapps.opsira">Aceptar la prueba</a>
-      <p class="regresa">Cuando diga que ya eres verificador, toca <b>Atrás</b> para volver aquí.</p>
-    </li>
-    <li id="p3">
-      <span class="num">3</span>
-      <h3>Descárgala</h3>
-      <p class="paso">Ábrela desde la Play Store. Si dice que no está disponible, espera unos minutos y vuelve a intentarlo.</p>
-      <a class="boton" href="https://play.google.com/store/apps/details?id=com.geckoapps.opsira">Abrir en la Play Store</a>
-    </li>
-  </ol>
-
-  <section class="bloque">
-    <h2>Lo que necesito de ti</h2>
-    <p>Usa la misma cuenta de Google en los tres pasos y en la Play Store de tu teléfono.</p>
-    <ul>
-      <li>Deja la app instalada en tu celular durante 14 días.</li>
-      <li>Ábrela al menos una vez al día: edita una foto rápida, prueba un filtro, lo que quieras.</li>
-      <li>Cuéntame qué mejorarías y avísame si encuentras errores.</li>
-    </ul>
-    <p>La idea es que la uses como cualquier usuario y me ayudes con tus comentarios.</p>
-  </section>
-
   <section class="bloque regalo">
-    <h2>Tu recompensa</h2>
-    <p>Por tu ayuda te daré una clave que desbloquea varias funciones de la app, sin que tengas que ver anuncios
-      para conseguirlas.</p>
+    <h2>¿Fuiste tester?</h2>
+    <p>Gracias por tu ayuda. Tu clave sigue en pie: desbloquea varias funciones de la app sin que tengas que ver anuncios.</p>
     <p>Para pedirla, mándame un mensaje directo con tu correo o escríbeme a
       <a href="mailto:geckoappsdev@gmail.com?subject=Quiero%20mi%20clave%20de%20tester%20de%20Opsira">geckoappsdev@gmail.com</a>.</p>
   </section>
@@ -293,30 +252,6 @@
   });
   escena.tabIndex = 0;
   pintar(); reiniciar();
-
-  // ---------- Aviso dentro de Facebook o Instagram ----------
-  var ua = navigator.userAgent || '';
-  if (/FBAN|FBAV|FB_IAB|Instagram/i.test(ua)) {
-    document.getElementById('aviso').classList.add('visible');
-    // En Android se puede pedir que la abra Chrome directamente.
-    var enChrome = document.querySelector('#enChrome a');
-    if (/Android/i.test(ua)) {
-      enChrome.href = 'intent://' + location.host + location.pathname + '#Intent;scheme=https;package=com.android.chrome;end';
-    } else {
-      document.getElementById('enChrome').remove();
-    }
-  }
-
-  // ---------- Pasos ----------
-  // Marca como hecho cada paso al tocar su botón (solo en este navegador), para saber en cuál vas.
-  document.querySelectorAll('ol > li').forEach(function (li) {
-    var clave = 'opsira_' + li.id;
-    try { if (localStorage.getItem(clave)) li.classList.add('listo'); } catch (e) {}
-    li.querySelector('a').addEventListener('click', function () {
-      li.classList.add('listo');
-      try { localStorage.setItem(clave, '1'); } catch (e) {}
-    });
-  });
 </script>
 </body>
 </html>
