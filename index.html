@@ -126,8 +126,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(10,10,12,.72);backdrop-f
 .escena{position:relative;height:470px;perspective:1100px;touch-action:pan-y;cursor:grab;overflow:hidden}
 .escena:active{cursor:grabbing}
 .pista{position:absolute;inset:0;transform-style:preserve-3d}
-.tarjeta{position:absolute;left:50%;top:10px;width:210px;margin-left:-105px;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s,filter .7s;will-change:transform;-webkit-tap-highlight-color:transparent}
-.tarjeta img{height:430px;width:auto;margin:0 auto;display:block;pointer-events:none;filter:drop-shadow(0 22px 34px rgba(0,0,0,.6))}
+.tarjeta{position:absolute;left:50%;top:10px;width:242px;margin-left:-121px;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s,filter .7s;will-change:transform;-webkit-tap-highlight-color:transparent}
+.tarjeta img{height:430px;width:242px;margin:0 auto;display:block;pointer-events:none;border-radius:20px;border:1px solid rgba(255,255,255,.14)}
 .escena.arrastrando .tarjeta{transition:none}
 .leyenda{text-align:center;min-height:62px;padding:0 16px;margin-top:8px}
 .leyenda strong{display:block;font-size:19px}
@@ -183,6 +183,20 @@ header{position:sticky;top:0;z-index:50;background:rgba(10,10,12,.72);backdrop-f
 .lista li{list-style:none;display:flex;gap:11px;align-items:flex-start;color:var(--text-dim);font-size:15.5px}
 .lista li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none;margin-top:9px}
 @media (max-width:980px){ .showcase .wrap{grid-template-columns:1fr;gap:38px} .showcase.rev .vista{order:0} }
+
+/* ---- Videos: la portada es local; YouTube solo carga al pulsar ---- */
+.videos{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.videos figure{margin:0}
+.yt{position:relative;display:block;aspect-ratio:16/9;border-radius:var(--r-card);overflow:hidden;border:1px solid var(--glass-brd);background:#000;box-shadow:var(--glass-sh)}
+.yt img,.yt iframe{width:100%;height:100%;object-fit:cover;border:0;display:block}
+.yt img{transition:transform .5s var(--ease)}
+.yt:hover img{transform:scale(1.03)}
+.yt-play{position:absolute;inset:0;margin:auto;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;box-shadow:0 8px 30px -4px rgba(0,0,0,.7)}
+.yt-play svg{width:32px;height:32px;margin-left:3px}
+.videos figcaption{margin-top:14px;color:var(--text-dim);font-size:15px}
+.videos figcaption strong{display:block;color:var(--text);font-size:17px}
+.lista.dos{grid-template-columns:1fr 1fr;gap:10px 40px;max-width:none;margin:40px 0 0;padding:0}
+@media (max-width:760px){ .videos,.lista.dos{grid-template-columns:1fr} }
 
 /* ---- Tarjetas ---- */
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -311,7 +325,7 @@ html.no-js .reveal,html.no-js .slide-l,html.no-js .slide-r{opacity:1;transform:n
     <div class="copy slide-r">
       <div class="step">Fotos</div>
       <h2>Filtros que puedes hacer tuyos</h2>
-      <p>Packs de filtros con intensidad ajustable: Carmín, Bitono, Cine, Retro, blanco y negro y Natural. Puedes crear los tuyos o copiar el estilo de otra foto.</p>
+      <p>Más de 80 filtros por packs, con intensidad ajustable: Carmín, Bitono, Cine, Retro, blanco y negro y Natural. Puedes crear los tuyos o copiar el estilo de otra foto.</p>
       <ul class="lista">
         <li>Luz y color: brillo, contraste, sombras, calidez, tinte, HSL, curvas, viñeta y grano.</li>
         <li>Zona: ajusta la luz o el color solo en una parte, y realza el cielo con un toque.</li>
@@ -329,10 +343,10 @@ html.no-js .reveal,html.no-js .slide-l,html.no-js .slide-r{opacity:1;transform:n
     <div class="copy slide-l">
       <div class="step">Inteligencia artificial</div>
       <h2>En tu teléfono, no en un servidor</h2>
-      <p>Las herramientas de IA corren dentro del aparato. Tus fotos y videos no se suben a ningún lado, ni siquiera mientras se procesan.</p>
+      <p>Las herramientas de IA corren dentro del aparato, sin subir tus fotos ni videos. La única excepción es el borrado mejorado, que es opcional y te avisa antes.</p>
       <ul class="lista">
         <li>Quitar fondo: deja solo a la persona o el objeto.</li>
-        <li>Eliminar objetos: borra lo que sobra de la foto.</li>
+        <li>Eliminar objetos: borra lo que sobra de la foto y también su sombra, si la detecta.</li>
         <li>Mejorar HD: sube la resolución y la nitidez.</li>
         <li>Retrato: desenfoca el fondo como una cámara profesional, y retoca piel, dientes y ojos.</li>
         <li>Colorear foto antigua: una foto en blanco y negro vuelve a tener color.</li>
@@ -368,8 +382,37 @@ html.no-js .reveal,html.no-js .slide-l,html.no-js .slide-r{opacity:1;transform:n
 </section>
 
 <!-- VIDEO -->
-<section class="showcase" id="video">
+<section class="section" id="video">
   <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Video</span>
+      <h2>Mira Opsira en 30 segundos</h2>
+      <p>Dos videos con las herramientas de foto y de video de la app.</p>
+    </div>
+    <div class="videos reveal">
+      <figure>
+        <a class="yt" href="https://www.youtube.com/watch?v=lbWifWTffbI" data-yt="lbWifWTffbI" target="_blank" rel="noopener" aria-label="Reproducir: Fotos y efectos">
+          <img src="capturas/video-a.webp" alt="" loading="lazy" width="1280" height="720">
+          <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+        </a>
+        <figcaption><strong>Fotos y efectos</strong>Borrar objetos, quitar el fondo, filtros, glitch y rompecabezas.</figcaption>
+      </figure>
+      <figure>
+        <a class="yt" href="https://www.youtube.com/watch?v=KSPw9DYFsjI" data-yt="KSPw9DYFsjI" target="_blank" rel="noopener" aria-label="Reproducir: Video y más">
+          <img src="capturas/video-b.webp" alt="" loading="lazy" width="1280" height="720">
+          <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+        </a>
+        <figcaption><strong>Video y más</strong>Subtítulos automáticos, cámara lenta y rápida, RGB, VHS y collage.</figcaption>
+      </figure>
+    </div>
+    <ul class="lista dos reveal">
+      <li>Recorta, divide, duplica y reordena clips en la línea de tiempo.</li>
+      <li>Velocidad normal o con curvas, congelar e invertir.</li>
+      <li>Lienzo 9:16 para Reels, TikTok y Shorts, con fondo desenfocado.</li>
+      <li>Transiciones, texto y stickers con duración, música, voz en off y efectos de sonido.</li>
+      <li>Corte al ritmo de tu música y subtítulos palabra por palabra.</li>
+      <li>Exporta en MP4 hasta 4K o como GIF.</li>
+    </ul>
   </div>
 </section>
 
@@ -407,7 +450,7 @@ html.no-js .reveal,html.no-js .slide-l,html.no-js .slide-r{opacity:1;transform:n
     <div class="section-head reveal">
       <span class="eyebrow cy">Collage y lienzo</span>
       <h2>Para que quepa como tú quieres</h2>
-      <p>Cuadrículas, unión de capturas y lienzos con la medida exacta de cada red.</p>
+      <p>Collage de hasta 20 fotos en cuadrícula, rompecabezas o estilo libre, unión de capturas y lienzos con la medida de cada red.</p>
     </div>
     <div class="telefonos reveal">
       <div class="tel alto"><img src="testers/tel-4.png" alt="Collage en Opsira" loading="lazy" width="400" height="845"></div>
@@ -423,10 +466,14 @@ html.no-js .reveal,html.no-js .slide-l,html.no-js .slide-r{opacity:1;transform:n
     <div class="privacidad">
       <span class="escudo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7l7-4z"/><path d="M9 12l2 2 4-4" stroke-linecap="round"/></svg></span>
       <div>
-        <h2>Tus fotos no salen del teléfono</h2>
-        <p>Los tres modelos de inteligencia artificial se descargan una sola vez, la primera que usas cada herramienta, y a partir de ahí todo el procesamiento ocurre dentro del aparato. No hay servidor de por medio: ni para quitar un fondo, ni para borrar un objeto, ni para los subtítulos.</p>
+        <h2>La IA trabaja en tu teléfono</h2>
+        <p>Los modelos se descargan una sola vez, la primera que usas cada herramienta, y después funcionan sin internet. La excepción es el borrado mejorado: manda una copia reducida de la foto a Cloudflare, la procesa y no la guarda. Es opcional, la app te avisa la primera vez y siempre puedes usar el borrado simple, que no sale del teléfono. Los detalles están en la <a href="privacidad.html" style="color:var(--text);text-decoration:underline">política de privacidad</a>.</p>
         <div class="modelos">
           <span>MI-GAN · eliminar objetos · MIT</span>
+          <span>LaMa · eliminar objetos · Apache-2.0</span>
+          <span>MobileSAM · seleccionar objetos · MIT y Apache-2.0</span>
+          <span>MODNet · retrato · Apache-2.0</span>
+          <span>DDColor · colorear · Apache-2.0</span>
           <span>Whisper · subtítulos · MIT</span>
           <span>Real-ESRGAN · mejorar HD · BSD-3</span>
         </div>
@@ -476,7 +523,7 @@ html.no-js .reveal,html.no-js .slide-l,html.no-js .slide-r{opacity:1;transform:n
       <a class="btn btn-ghost" href="mailto:geckoappsdev@gmail.com">Escribir al correo</a>
     </div>
     <div class="badges">
-      <span class="badge">Android 8 o más</span>
+      <span class="badge">Android 7 o más</span>
       <span class="badge">Gratis</span>
     </div>
   </div>
@@ -531,12 +578,14 @@ document.querySelectorAll('.reveal,.slide-l,.slide-r').forEach(function(el){io.o
 
 // ---------- Carrusel 3D de funciones ----------
 var funciones = [
-  ['Filtros que se notan', 'Compara antes y después de un toque.'],
-  ['Quita el fondo con IA', 'Sin subir tus fotos a internet.'],
-  ['Más de 60 efectos', 'Glitch, VHS, luz, clima y más; en video se mueven.'],
-  ['Collage en segundos', 'Cuadrícula, estilo libre y carrusel.'],
-  ['Texto con estilo', 'Más de 20 fuentes, bordes y sombra.'],
-  ['Lista para cada red', 'Lona con fondo difuminado para Instagram, Reels y más.']
+  ['1-fondo', 'Quitar fondo', 'Pon un color, un degradado u otra foto.'],
+  ['2-borrar', 'Eliminar objetos', 'Rodea lo que sobra y bórralo.'],
+  ['3-video', 'Editor de video', 'Clips, texto, stickers, audio y subtítulos.'],
+  ['4-filtros', 'Más de 80 filtros', 'Por packs y con intensidad ajustable.'],
+  ['5-retrato', 'Modo retrato', 'Desenfoca el fondo y retoca piel, ojos y dientes.'],
+  ['6-velado', 'Look de rollo', 'Fugas de luz, polvo y grano de película.'],
+  ['7-collage', 'Collage rompecabezas', 'Piezas grandes, medianas o chicas.'],
+  ['8-todo', 'Todo desbloqueado', 'Sin suscripción; lo premium se abre viendo un anuncio.']
 ];
 var escena = document.getElementById('escena'), pista = document.createElement('div'), puntos = document.getElementById('puntos');
 var n = funciones.length, actual = 0, arrastre = 0, tarjetas = [];
@@ -545,11 +594,11 @@ var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 funciones.forEach(function (f, i) {
   var t = document.createElement('div');
   t.className = 'tarjeta';
-  t.innerHTML = '<img src="testers/tel-' + (i + 1) + '.png" alt="' + f[0] + '" loading="' + (i < 3 ? 'eager' : 'lazy') + '">';
+  t.innerHTML = '<img src="capturas/ficha/' + f[0] + '.webp" alt="' + f[1] + '" width="242" height="430" loading="' + (i < 3 || i === n - 1 ? 'eager' : 'lazy') + '">';
   t.addEventListener('click', function () { if (Math.abs(arrastre) < 6) ir(i); });
   pista.appendChild(t); tarjetas.push(t);
   var b = document.createElement('button');
-  b.setAttribute('aria-label', f[0]);
+  b.setAttribute('aria-label', f[1]);
   b.addEventListener('click', function () { ir(i); });
   puntos.appendChild(b);
 });
@@ -570,8 +619,8 @@ function pintar(extra) {
     t.style.filter = 'brightness(' + (1 - Math.min(a, 2) * 0.25) + ')';
   });
   var f = funciones[actual];
-  document.getElementById('tituloF').textContent = f[0];
-  document.getElementById('detalleF').textContent = f[1];
+  document.getElementById('tituloF').textContent = f[1];
+  document.getElementById('detalleF').textContent = f[2];
   puntos.querySelectorAll('button').forEach(function (b, i) { b.setAttribute('aria-current', i === actual); });
 }
 function ir(i) { actual = (i + n) % n; pintar(); reiniciar(); }
@@ -589,6 +638,22 @@ window.addEventListener('pointerup', function () {
   ir(actual + Math.round(-arrastre / 170)); x0 = null; arrastre = 0;
 });
 pintar(); reiniciar();
+
+// Videos: al pulsar la portada se cambia por el reproductor (sin JS, el enlace abre YouTube).
+document.querySelectorAll('.yt').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    var caja = document.createElement('div'), f = document.createElement('iframe');
+    caja.className = 'yt';
+    f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.yt + '?autoplay=1&rel=0&playsinline=1';
+    f.title = a.getAttribute('aria-label');
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    caja.appendChild(f); a.replaceWith(caja);
+  });
+});
 
 /* Comparador antes/después: el deslizador invisible mueve la línea. Se usa un
    <input type="range"> para que funcione con mouse, con el dedo y con el teclado. */
